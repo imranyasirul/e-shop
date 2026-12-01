@@ -9,7 +9,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <ShopProvider>
-        <App />
+        <App/>
       </ShopProvider>
     </BrowserRouter>
   </StrictMode>,

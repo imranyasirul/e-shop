@@ -1,21 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  font-family: "Poppins", sans-serif;
-  color: #303030;
-  background: #ffffff;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  --color-primary: #FF624C;
+  --color-primary-hover: #e8533e;
+  --color-primary-soft: #FDE8E4;
+  --color-dark: #303030;
+  --color-muted: #6B7280;
+  --color-subtle: #9CA3AF;
+  --color-surface: #F3F4F6;
+  --color-placeholder: #D9D9D9;
+  --color-line: #E5E7EB;
+  --color-line-strong: #D1D5DB;
+  --color-rating: #FBBF24;
+  --color-white: #FFFFFF;
+  --color-body-muted: #4B5563;
+  --color-neutral-border: #d4d4d4;
+  --color-brand-navy: #012169;
+  --color-brand-red: #c8102e;
+  --color-success: #22C55E;
+  --color-success-soft: #F0FDF4;
+  --color-success-border: #BBF7D0;
+  --color-success-dark: #15803D;
+  --color-success-deep: #166534;
+  --color-error: #D14343;
+  --color-error-dark: #B91C1C;
+  --color-error-bright: #DC2626;
+  --color-surface-alt: #F9FAFB;
+  --color-border-light: #EAEAEA;
+  --color-off-white: #F4F4F4;
+  --color-surface-cool: #F4F6F8;
+  --color-brand-blue: #4285F4;
+  --color-brand-blue-strong: #1A56DB;
+  --color-brand-green: #34A853;
+  --color-brand-yellow: #FBBC05;
+  --color-brand-red-google: #EA4335;
+  --color-payment-red: #EB001B;
+  --color-payment-orange: #F79E1B;
+  --color-payment-blue: #1769AA;
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Poppins', sans-serif;
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-body text-dark;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+@layer components {
+  .card-hover-frame {
+    @apply rounded-[12px] border border-transparent transition-all duration-200;
+  }
+
+  .card-hover-frame:hover {
+    @apply border-line-strong;
+  }
+
+  .surface-card {
+    @apply rounded-[16px] bg-surface;
+  }
+
+  .input-field {
+    @apply h-[52px] rounded-[8px] border border-line-strong px-4 text-[13px] text-dark;
+  }
+
+  .input-field::placeholder {
+    @apply text-subtle;
+  }
+
+  .input-field:focus {
+    @apply border-primary outline-none;
+  }
+
+  .media-placeholder {
+    @apply bg-placeholder;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
