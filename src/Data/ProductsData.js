@@ -1,0 +1,96 @@
+export const products = [
+  { id: 1, name: 'JPhone 13 High Quality Value Buy', category: 'Phone', price: 999, reviews: 50, rating: 5, isBestSeller: true, isNewArrival: true, isLimitedSale: false, image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=600&q=80' },
+  { id: 2, name: 'WH-1000XM4 Wireless Headphones High Quality', category: 'Audio', brand: 'Sony', price: 59, oldPrice: null, discount: null, reviews: 120, rating: 5, isBestSeller: true, isNewArrival: false, isLimitedSale: true, catalogOrder: 6, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80' },
+  { id: 3, name: 'S21 Laptop Ultra HD LED Screen Feature 2023', category: 'Laptop', price: 1199, reviews: 100, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: false, image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80' },
+  { id: 4, name: 'Mini Polaroid Camera with Flash', category: 'Camera', price: 79, reviews: 70, rating: 4, isBestSeller: true, isNewArrival: false, isLimitedSale: true, image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80' },
+  { id: 5, name: 'AG OLED65CXPUA 4K Smart OLED TV New Model', category: 'Television', brand: 'LG', price: 2799, reviews: 20, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: false, catalogOrder: 12, image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80' },
+  { id: 6, name: 'Studio Pro Wireless Earbuds', category: 'Audio', price: 149, reviews: 84, rating: 5, isBestSeller: true, isNewArrival: true, isLimitedSale: true, image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80' },
+  { id: 7, name: 'NovaBook 15 Performance Laptop', category: 'Laptop', price: 899, reviews: 64, rating: 4, isBestSeller: false, isNewArrival: true, isLimitedSale: true, image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80' },
+  { id: 8, name: 'PixelZoom Mirrorless Camera', category: 'Camera', price: 649, reviews: 42, rating: 5, isBestSeller: true, isNewArrival: false, isLimitedSale: false, image: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80' },
+  { id: 9, name: 'Pocket Smartphone 128GB', category: 'Phone', price: 449, reviews: 96, rating: 4, isBestSeller: true, isNewArrival: true, isLimitedSale: true, image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80' },
+  { id: 10, name: 'CrystalView 55 Inch Television', category: 'Television', price: 799, reviews: 38, rating: 5, isBestSeller: false, isNewArrival: false, isLimitedSale: true, image: 'https://images.unsplash.com/photo-1577979749830-f1d742b96791?auto=format&fit=crop&w=600&q=80' },
+  { id: 11, name: 'Orange Watch 12 High Quality Health Sensor', category: 'Watch', brand: 'Samsung', price: 959.99, oldPrice: 1919.99, discount: '50%', reviews: 120, rating: 5, isBestSeller: true, isNewArrival: true, isLimitedSale: true, catalogOrder: 2, image: '' },
+  { id: 12, name: 'Ultra Tablet Qwerty HD 10765 Series Low Price', category: 'Tablet', brand: 'Lenovo', price: 799, reviews: 100, rating: 5, isBestSeller: true, isNewArrival: true, isLimitedSale: false, catalogOrder: 3, image: '' },
+  { id: 13, name: 'QuietComfort 45 Wireless Headphone', category: 'Audio', brand: 'Bose', price: 329.99, reviews: 120, rating: 5, isBestSeller: true, isNewArrival: true, isLimitedSale: false, catalogOrder: 1, image: '' },
+  { id: 14, name: 'Surface Laptop 4 XPS 13 Plus 64GB i7 Touch', category: 'Laptop', brand: 'Microsoft', price: 2399.99, oldPrice: 2878, discount: '20%', reviews: 120, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: true, catalogOrder: 5, image: '' },
+  { id: 15, name: 'CamPro HERO10 Black Sleek Design 2023 4K', category: 'Camera', brand: 'GoPro', price: 1499.99, reviews: 20, rating: 5, isBestSeller: true, isNewArrival: true, isLimitedSale: false, catalogOrder: 4, image: '' },
+  { id: 16, name: 'Smart Fitness Watch Series 8', category: 'Watch', price: 389.99, reviews: 86, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: true, image: '' },
+  { id: 17, name: 'UltraPad Pro 12.9 Tablet', category: 'Tablet', price: 649, reviews: 74, rating: 5, isBestSeller: true, isNewArrival: false, isLimitedSale: false, image: '' },
+  { id: 18, name: 'Studio ANC Wireless Speaker', category: 'Audio', price: 219.99, reviews: 58, rating: 4, isBestSeller: false, isNewArrival: true, isLimitedSale: true, image: '' },
+  { id: 19, name: 'AirBook 14 Lightweight Laptop', category: 'Laptop', price: 1099, reviews: 92, rating: 5, isBestSeller: true, isNewArrival: true, isLimitedSale: false, image: '' },
+  { id: 20, name: 'Mirror Pro 8K Digital Camera', category: 'Camera', price: 899.99, reviews: 44, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: true, image: '' },
+  { id: 21, name: 'LT Phone RAM 16/256 GB Rose Gold Guarantee', category: 'Phone', brand: 'Lenovo', price: 999, reviews: 50, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: false, catalogOrder: 7, image: '' },
+  { id: 22, name: 'Wash Machine 11 KG Front Loading Steam', category: 'Home', brand: 'Panasonic', price: 5699, oldPrice: 6268, discount: '10%', reviews: 120, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: true, catalogOrder: 8, image: '' },
+  { id: 23, name: 'Mobile Watch A Series GPS 7/144 45 mm Red', category: 'Watch', brand: 'Apple', price: 999, reviews: 50, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: false, catalogOrder: 9, image: '' },
+  { id: 24, name: 'Gaming Laptop ZDY 15.6 Inch 512 GB VGA', category: 'Laptop', brand: 'ASUS', price: 1659, reviews: 120, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: false, catalogOrder: 10, image: '' },
+  { id: 25, name: 'Tablet Pro 128 GB HD RAM 8 GB i8 1080P 4K', category: 'Tablet', brand: 'Samsung', price: 129, oldPrice: 167, discount: '30%', reviews: 120, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: true, catalogOrder: 11, image: '' },
+  { id: 26, name: 'Crystal 4K Smart 50 Inch Black LED TV HD Quality', category: 'Television', brand: 'Samsung', price: 8199, oldPrice: 9018, discount: '10%', reviews: 120, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: true, catalogOrder: 13, image: '' },
+  { id: 27, name: 'Mini Tablet Pro 16 Inch HD Pencil 128 GB System', category: 'Tablet', brand: 'Apple', price: 259, reviews: 120, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: false, catalogOrder: 14, image: '' },
+  { id: 28, name: '134S Wireless Max Hifi Stereo Headphone Black', category: 'Audio', brand: 'Sony', price: 29, reviews: 50, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: false, catalogOrder: 15, image: '' },
+  { id: 29, name: 'Game Station 15 Disc Edition with Console', category: 'Gaming', brand: 'ASUS', price: 5299.99, oldPrice: 6358, discount: '20%', reviews: 120, rating: 5, isBestSeller: false, isNewArrival: true, isLimitedSale: true, catalogOrder: 16, image: '' },
+  { id: 30, name: '2019 Smart Laptop 256 GB 13 inch Pro Chip', category: 'Laptop', price: 2099.99, reviews: 20, rating: 5, isBestSeller: false, isNewArrival: false, isLimitedSale: false, image: '' },
+  { id: 31, name: 'Sleek Laptop HQ 256 GB SSD 8 GB Intel iCore', category: 'Laptop', price: 1519.99, reviews: 20, rating: 5, isBestSeller: false, isNewArrival: false, isLimitedSale: false, image: '' },
+  { id: 'cart-1', name: '2019 Smart Laptop 256 GB 13 inch Pro Chip Core 1 TB HD SSD', category: 'Laptop', price: 1659, reviews: 120, rating: 5, isBestSeller: false, isNewArrival: false, isLimitedSale: false, image: '' },
+  { id: 'cart-2', name: 'Mobile Watch A Series GPS 7/144 45 mm Red Rubber Band', category: 'Watch', price: 999, reviews: 50, rating: 5, isBestSeller: false, isNewArrival: false, isLimitedSale: false, image: '' },
+  { id: 'cart-3', name: 'LP78245 Smart TV OLED 43 Inch 4K HD Dynamic Color USB HQ', category: 'Television', price: 2299, reviews: 120, rating: 5, isBestSeller: false, isNewArrival: false, isLimitedSale: false, image: '' },
+  { id: 'cart-4', name: 'Console Game Stick HD Wireless Bluetooth Connect', category: 'Gaming', price: 109, reviews: 20, rating: 5, isBestSeller: false, isNewArrival: false, isLimitedSale: false, image: '' },
+  { id: 'cart-5', name: 'Mini Tablet Pro 16 inch HD Pencil 128 GB System RAM 28', category: 'Tablet', price: 259, reviews: 120, rating: 5, isBestSeller: false, isNewArrival: false, isLimitedSale: false, image: '' },
+].map((product) => ({
+  ...product,
+  title: product.title ?? product.name,
+  name: product.name ?? product.title,
+  brand: product.brand ?? 'Other',
+  oldPrice: product.oldPrice ?? null,
+  discount: product.discount ?? (product.oldPrice ? `${Math.round((1 - product.price / product.oldPrice) * 100)}%` : null),
+  isBestSeller: product.isBestSeller ?? false,
+  isNewArrival: product.isNewArrival ?? false,
+  isLimitedSale: product.isLimitedSale ?? false,
+}))
+
+export const catalogItems = products
+  .filter((product) => product.catalogOrder)
+  .sort((first, second) => first.catalogOrder - second.catalogOrder)
+
+export const defaultInitialCartItems = [
+  { id: 'cart-1', category: 'LAPTOP', title: '2019 Smart Laptop 256 GB 13 inch Pro Chip Core 1 TB HD SSD', variant: 'Space Gray', price: 1659, qty: 1 },
+  { id: 'cart-2', category: 'WATCH', title: 'Mobile Watch A Series GPS 7/144 45 mm Red Rubber Band', variant: 'Fiery Red', price: 999, qty: 1 },
+  { id: 'cart-3', category: 'TELEVISION', title: 'LP78245 Smart TV OLED 43 Inch 4K HD Dynamic Color USB HQ', variant: 'Jet Black', price: 2299, qty: 2 },
+  { id: 'cart-4', category: 'GAMING', title: 'Console Game Stick HD Wireless Bluetooth Connect', variant: 'White', price: 109, qty: 2 },
+  { id: 'cart-5', category: 'TABLET', title: 'Mini Tablet Pro 16 inch HD Pencil 128 GB System RAM 28', variant: 'Space Gray (with Case)', price: 259, qty: 1 },
+]
+
+export const flagshipProduct = {
+  discount: '45%',
+  isBestSeller: false,
+  isNewArrival: false,
+  isLimitedSale: false,
+  id: 'nexus-rock-strix-scar-17',
+  name: 'NexSUS ROCK Strix Scar 17 Gaming Laptop 15.7” 1TB SSD 16GB RAM Pro',
+  title: 'NexSUS ROCK Strix Scar 17 Gaming Laptop 15.7” 1TB SSD 16GB RAM Pro',
+  category: 'Laptop',
+  brand: 'NexSUS Tech Company',
+  price: 2999.99,
+  oldPrice: 5499.99,
+  reviews: 142,
+  rating: 5,
+  image: '',
+}
+
+export const specificationColumns = [
+  [
+    ['Brand', 'NexSUS Tech Company'],
+    ['Display', '17.3-inch Full HD (1920 x 1080) IPS panel, 144Hz refresh rate, 3ms response time, 100% sRGB color gamut, Adaptive-Sync technology, anti-glare'],
+    ['Processor', '10th Gen Intel Core i9-10980HK (8 cores, 16 threads, 2.4GHz base clock speed, up to 5.3GHz turbo boost)'],
+    ['Graphics', 'NVIDIA GeForce RTX 3080 (16GB GDDR6 VRAM)'],
+    ['Memory', '32GB DDR4-3200 RAM'],
+    ['Storage', '1TB PCIe NVMe M.2 SSD'],
+  ],
+  [
+    ['Audio', '2 x 4W speakers with Smart Amp technology'],
+    ['Connection', 'Wi-Fi 6 (802.11ax), Bluetooth 5.1, Gigabit Ethernet, HDMI 2.0b, USB 3.2 Gen 2 Type-C with DisplayPort 1.4 and Power Delivery, 3 x USB 3.2 Gen 1 Type-A, 3.5mm audio'],
+    ['Keyboard', 'Backlit Chiclet keyboard, N-key rollover, per-key RGB lighting, Aura Sync technology'],
+    ['Battery', '4-cell 90Wh lithium battery (up to 8 hours battery life)'],
+    ['Dimensions', '15.7 x 11.1 x 1.0 inches (W x D x H)'],
+    ['Weight', '6.28 pounds'],
+  ],
+]
