@@ -3,7 +3,7 @@ import Container from './Container.jsx'
 
 export default function BreadCrump({ items = [], className = '' }) {
   return (
-    <Container className={`mb-9 flex items-center gap-4 font-body text-[13px] text-muted ${className}`}>
+    <Container className={`mb-9 flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-[13px] text-muted ${className}`}>
       {items.map((item, index) => (
         <span key={`${item.label}-${index}`} className="flex items-center gap-4">
           {index > 0 && <span aria-hidden="true" className="text-subtle">|</span>}

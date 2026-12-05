@@ -44,8 +44,8 @@ export default function ProductCard({
   }
 
   return (
-    <article className={`card-hover-frame group relative w-full p-4 ${horizontal ? 'flex items-center gap-6' : ''} ${className}`}>
-      <PlaceholderBox ariaHidden={false} className={`relative ${horizontal ? 'w-[230px] shrink-0' : 'mb-4 w-full'} overflow-hidden rounded-[8px] ${imageHeight}`}>
+    <article className={`card-hover-frame group relative w-full min-w-0 p-4 ${horizontal ? 'flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6' : ''} ${className}`}>
+      <PlaceholderBox ariaHidden={false} className={`relative ${horizontal ? 'w-full sm:w-[230px] sm:shrink-0' : 'mb-4 w-full'} overflow-hidden rounded-[8px] ${imageHeight}`}>
         <Link to={`/product/${product.id}`} aria-label={`View ${title}`} className="absolute inset-0 z-0">
           {product.image && <img src={product.image} alt="" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"/>}
         </Link>
@@ -64,7 +64,7 @@ export default function ProductCard({
         {added && <span role="status" className="absolute bottom-3 left-3 z-10 rounded-[6px] bg-dark px-3 py-1 font-body text-[11px] font-bold text-white">Added!</span>}
       </PlaceholderBox>
 
-      <div className={horizontal ? 'flex w-[660px] flex-col items-start' : ''}>
+      <div className={horizontal ? 'flex w-full min-w-0 flex-col items-start sm:w-[min(660px,calc(100%-254px))]' : ''}>
         {showCategory && <p className="mb-1.5 font-body text-[11px] uppercase tracking-[0.15em] text-muted">{product.category}</p>}
         <Link to={`/product/${product.id}`} title={title} className="mb-2 line-clamp-2 block min-h-[38px] text-left font-body text-[13px] leading-[1.4] font-semibold text-dark transition-colors group-hover:text-primary group-hover:underline">
           {displayTitle}
