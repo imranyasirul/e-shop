@@ -48,12 +48,12 @@ function OrderHistory({ orders }) {
         <div className="flex flex-col gap-4">
           {orders.map((order) => (
             <details key={order.id} className="group rounded-[12px] border border-line bg-white">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5">
+              <summary className="flex cursor-pointer list-none flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center">
                 <span className="flex flex-col gap-1">
                   <span className="text-[14px] font-bold text-dark">Order {order.id}</span>
                   <span className="text-[12px] text-muted">{new Date(order.placedAt).toLocaleDateString()}</span>
                 </span>
-                <span className="flex items-center gap-6">
+                <span className="flex flex-wrap items-center gap-3 sm:gap-6">
                   <span className="text-[12px] font-semibold text-primary">{order.status || 'Processing'}</span>
                   <span className="text-[14px] font-bold text-dark">{formatPrice(order.total)}</span>
                   <span aria-hidden="true" className="text-muted group-open:rotate-180">⌄</span>
@@ -63,10 +63,10 @@ function OrderHistory({ orders }) {
                 {(order.items || []).map((item, index) => {
                   const quantity = item.qty ?? item.quantity ?? 1
                   return (
-                    <div key={`${item.id ?? item.title}-${index}`} className="flex items-center justify-between gap-4 py-4 text-[12px]">
-                      <span className="w-[500px] text-body-muted">{item.title ?? item.name}</span>
-                      <span className="w-[70px] text-center text-muted">Qty {quantity}</span>
-                      <span className="w-[100px] text-right font-semibold text-dark">{formatPrice(item.price * quantity)}</span>
+                    <div key={`${item.id ?? item.title}-${index}`} className="flex flex-col gap-2 py-4 text-[12px] sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                      <span className="min-w-0 w-full text-body-muted sm:w-[500px]">{item.title ?? item.name}</span>
+                      <span className="w-full text-muted sm:w-[70px] sm:text-center">Qty {quantity}</span>
+                      <span className="w-full text-left font-semibold text-dark sm:w-[100px] sm:text-right">{formatPrice(item.price * quantity)}</span>
                     </div>
                   )
                 })}
@@ -202,7 +202,7 @@ export default function AccountPage() {
           {activeTab === 'Wallet' && (
             <section aria-labelledby="wallet-heading" className="font-body">
               <SectionHeading><span id="wallet-heading">Wallet</span></SectionHeading>
-              <div className="mb-6 flex flex-col gap-6 min-[960px]:flex-row">
+              <div className="mb-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div className="w-full rounded-[12px] bg-surface p-6 min-[960px]:w-[448px]">
                   <p className="mb-2 text-[12px] text-muted">Wallet balance</p>
                   <p className="font-heading text-[24px] font-bold text-dark">{formatPrice(profile.walletBalance)}</p>
@@ -231,7 +231,7 @@ export default function AccountPage() {
           {activeTab === 'Address' && (
             <section aria-labelledby="address-heading" className="font-body">
               <SectionHeading><span id="address-heading">Billing &amp; Shipping Address</span></SectionHeading>
-              <div className="mb-6 flex flex-col justify-between gap-6 min-[960px]:flex-row">
+              <div className="mb-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <label htmlFor="billing-address" className="w-full min-[960px]:w-[448px]">
                   <span className="mb-2.5 block text-[14px] font-bold text-dark">Billing Address</span>
                   <textarea id="billing-address" value={billingAddress} onChange={(event) => setBillingAddress(event.target.value)} readOnly={!isEditingAddress} placeholder="Add your billing address" className="h-[150px] w-full resize-none rounded-[8px] border border-line-strong p-4 text-[13px] text-dark placeholder:text-subtle focus:outline-none focus:border-primary" />

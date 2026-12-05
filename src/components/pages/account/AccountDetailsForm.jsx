@@ -41,11 +41,11 @@ export default function AccountDetailsForm({
     <section aria-labelledby="account-details-heading">
       <h2 id="account-details-heading" className="mb-8 inline-block border-b-2 border-primary pb-2.5 font-heading text-[22px] font-bold text-dark">Account Details</h2>
       <form onSubmit={onSubmit} className="flex flex-col gap-6">
-        <div className="flex flex-col justify-between gap-6 min-[960px]:flex-row">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <ProfileField id="account-first-name" label="First Name" value={profile.firstName} onChange={(event) => onProfileChange('firstName', event.target.value)} readOnly={!isEditingProfile} />
           <ProfileField id="account-last-name" label="Last Name" value={profile.lastName} onChange={(event) => onProfileChange('lastName', event.target.value)} readOnly={!isEditingProfile} />
         </div>
-        <div className="flex flex-col justify-between gap-6 min-[960px]:flex-row">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <ProfileField id="account-email" label="Email Address" type="email" value={profile.email} onChange={(event) => onProfileChange('email', event.target.value)} readOnly={!isEditingProfile} />
           <ProfileField
             id="account-password"

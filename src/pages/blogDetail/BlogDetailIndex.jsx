@@ -73,7 +73,7 @@ function BlogDetailContent({ id }) {
 
   return (
     <main className="bg-white pt-12 pb-16">
-      <nav aria-label="Breadcrumb" className="mx-auto mb-10 flex max-w-[1320px] items-center gap-4 px-4 font-body text-[13px] text-muted">
+      <nav aria-label="Breadcrumb" className="mx-auto mb-10 flex max-w-[1320px] flex-wrap items-center gap-x-4 gap-y-2 px-4 font-body text-[13px] text-muted">
         <Link to="/" className="hover:text-primary">Home</Link>
         <span aria-hidden="true">|</span>
         <Link to="/blog" className="hover:text-primary">Blog</Link>
@@ -81,7 +81,7 @@ function BlogDetailContent({ id }) {
         <span className="font-bold text-dark">{article.title}</span>
       </nav>
 
-      <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-10 px-4 min-[1320px]:flex-row">
+      <div className="mx-auto flex max-w-[1320px] flex-col-reverse items-start justify-between gap-10 px-4 min-[1320px]:flex-row">
         <BlogSidebar mode="detail"/>
 
         <article className="w-full min-[1320px]:w-[928px] min-[1320px]:shrink-0">
@@ -94,7 +94,7 @@ function BlogDetailContent({ id }) {
             </div>
           </header>
 
-          <div aria-hidden="true" className="mb-9 h-[460px] w-full rounded-[16px] bg-placeholder"/>
+          <div aria-hidden="true" className="mb-9 h-[240px] w-full rounded-[16px] bg-placeholder sm:h-[320px] lg:h-[460px]"/>
 
           <div className="font-body text-[14px] leading-[1.75] text-body-muted">
             <p className="mb-9">{isTrendArticle ? trendIntroduction : article.body?.[0]}</p>
@@ -154,16 +154,16 @@ function BlogDetailContent({ id }) {
       </div>
 
       <section aria-labelledby="related-articles-heading" className="mx-auto max-w-[1320px] px-4 pt-6 pb-20">
-        <div className="mb-9 flex items-center justify-between">
+        <div className="mb-9 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <h2 id="related-articles-heading" className="font-heading text-[28px] font-bold text-dark">Related Articles</h2>
           <Link to="/blog" className="flex items-center gap-2 font-body text-[13px] font-semibold text-primary">
             View All<ArrowRight size={15}  className="text-primary"/>
           </Link>
         </div>
-        <div className="flex flex-col items-stretch justify-between gap-6 min-[1320px]:flex-row">
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
           {relatedArticles.map((related) => (
-            <Link key={related.id} to={`/blog/${related.id}`} className="group w-full cursor-pointer rounded-[16px] border border-transparent p-5 transition-all hover:border-line-strong min-[1320px]:w-[416px]">
-              <span aria-hidden="true" className="mb-5 block h-[260px] w-full rounded-[12px] bg-placeholder"/>
+            <Link key={related.id} to={`/blog/${related.id}`} className="group w-full cursor-pointer rounded-[16px] border border-transparent p-5 transition-all hover:border-line-strong">
+              <span aria-hidden="true" className="mb-5 block h-[220px] w-full rounded-[12px] bg-placeholder sm:h-[260px]"/>
               <span className="mb-5 block font-heading text-[18px] font-bold text-dark transition-colors group-hover:text-primary">{related.title}</span>
               <span className="flex items-center justify-between">
                 <Badge className="px-4 py-1.5 font-body text-[12px] font-semibold">{related.category}</Badge>

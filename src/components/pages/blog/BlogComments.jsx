@@ -88,9 +88,9 @@ export default function BlogComments({ setCommentsCount }) {
         <p className="mb-7 font-body text-[12px] text-muted">Your email will not be shown on the comment section. Required fields are marked. <span className="text-primary">*</span></p>
         <form onSubmit={submitComment} className="font-body">
           <Input id="review-message" label="Your Review" required as="textarea" ref={reviewRef} value={review} onChange={(event) => setReview(event.target.value)} placeholder="Enter your review message ..." className="mb-6" labelClassName="text-[13px]" inputClassName="h-[135px] resize-none p-4" />
-          <div className="mb-7 flex flex-col justify-between gap-6 min-[720px]:flex-row">
-            <Input id="review-name" label="Name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Amelia Robert" className="w-full min-[720px]:w-[408px]" labelClassName="text-[13px]" inputClassName="h-[50px]" />
-            <Input id="review-email" label="Email" required type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="amelia.watson@eshop.com" className="w-full min-[720px]:w-[408px]" labelClassName="text-[13px]" inputClassName="h-[50px]" />
+          <div className="mb-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <Input id="review-name" label="Name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Amelia Robert" className="w-full" labelClassName="text-[13px]" inputClassName="h-[50px]" />
+            <Input id="review-email" label="Email" required type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="amelia.watson@eshop.com" className="w-full" labelClassName="text-[13px]" inputClassName="h-[50px]" />
           </div>
           {formError && <p role="alert" className="mb-4 text-[12px] text-error-dark">{formError}</p>}
           <button type="submit" className="cursor-pointer rounded-[8px] bg-primary px-9 py-3.5 text-[14px] font-semibold text-white transition hover:bg-primary-hover">Submit</button>

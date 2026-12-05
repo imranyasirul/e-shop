@@ -48,8 +48,8 @@ export default function BlogPage() {
     <main className="bg-white">
       <section className="bg-white pt-10 pb-14">
         <div className="mx-auto max-w-[1320px] px-4">
-          <div className="flex h-[380px] w-full flex-col items-start justify-center surface-card px-8 min-[960px]:px-20">
-            <h1 className="mb-3 font-heading text-[46px] font-bold leading-[1.15] text-dark">Tech Talk Blog</h1>
+          <div className="flex min-h-[240px] w-full flex-col items-start justify-center surface-card px-6 py-10 sm:min-h-[320px] sm:px-12 lg:h-[380px] min-[960px]:px-20 lg:py-10">
+            <h1 className="mb-3 font-heading text-[30px] font-bold leading-[1.15] text-dark sm:text-[38px] lg:text-[46px]">Tech Talk Blog</h1>
             <nav aria-label="Breadcrumb" className="flex items-center gap-3 font-body text-[13px]">
               <Link to="/" className="text-muted hover:text-primary">Home</Link>
               <span aria-hidden="true" className="text-subtle">|</span>
@@ -59,7 +59,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-10 px-4 pb-20 min-[1320px]:flex-row">
+      <section className="mx-auto flex max-w-[1320px] flex-col-reverse items-start justify-between gap-10 px-4 pb-20 min-[1320px]:flex-row">
         <BlogSidebar
           searchQuery={searchQuery}
           onSearchChange={updateSearch}

@@ -11,16 +11,16 @@ export default function ContactMap() {
 
   return (
     <SectionWrapper className="bg-white" padding="pt-10 pb-8">
-        <PlaceholderBox ariaHidden={false} role="region" aria-label="Interactive map to the E-Shop headquarter" className="relative h-[460px] w-full overflow-hidden rounded-[16px]">
-          <section className="absolute top-6 left-6 z-10 flex w-[355px] items-center justify-between gap-4 rounded-[12px] bg-white p-5 shadow-md">
-            <div className="flex w-[205px] flex-col items-start">
+        <PlaceholderBox ariaHidden={false} role="region" aria-label="Interactive map to the E-Shop headquarter" className="relative h-[340px] w-full overflow-hidden rounded-[16px] sm:h-[420px] lg:h-[460px]">
+          <section className="absolute top-4 left-4 z-10 flex w-[calc(100%-32px)] items-center justify-between gap-3 rounded-[12px] bg-white p-4 shadow-md sm:top-6 sm:left-6 sm:w-[355px] sm:gap-4 sm:p-5">
+            <div className="flex min-w-0 w-[calc(100%-80px)] flex-col items-start sm:w-[calc(100%-116px)]">
               <h2 className="mb-1.5 font-heading text-[15px] font-bold text-dark">E-Shop Headquarter</h2>
               <p className="mb-3 font-body text-[12px] leading-[1.5] text-muted">{CONTACT_INFO.headquartersAddress}</p>
               <a href={CONTACT_INFO.headquartersMapUrl} target="_blank" rel="noreferrer" className="font-body text-[11px] font-medium text-primary hover:underline">
                 View on Google Maps
               </a>
             </div>
-            <PlaceholderBox className="h-[96px] w-[100px] shrink-0 rounded-[8px]"/>
+            <PlaceholderBox className="h-[72px] w-[68px] shrink-0 rounded-[8px] sm:h-[96px] sm:w-[100px]"/>
           </section>
 
           <div

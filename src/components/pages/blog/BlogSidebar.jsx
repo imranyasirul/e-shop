@@ -28,12 +28,12 @@ export default function BlogSidebar({
         <h2 className="mb-4 font-heading text-[18px] font-bold text-white">Blog Search</h2>
         {mode === 'list' ? (
           <div className="flex h-[48px] w-full items-center justify-between rounded-[8px] bg-white px-4">
-            <input type="search" value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} placeholder="Search Article ..." aria-label="Search articles" className="h-full w-[215px] max-w-full font-body text-[13px] text-dark placeholder:text-subtle focus:outline-none" />
+            <input type="search" value={searchQuery} onChange={(event) => onSearchChange(event.target.value)} placeholder="Search Article ..." aria-label="Search articles" className="h-full min-w-0 w-full font-body text-[13px] text-dark placeholder:text-subtle focus:outline-none" />
             <Search size={17}  aria-hidden="true" className="text-dark"/>
           </div>
         ) : (
           <form onSubmit={submitDetailSearch} className="flex h-[48px] w-full items-center justify-between rounded-[8px] bg-white px-4">
-            <input type="search" value={detailQuery} onChange={(event) => setDetailQuery(event.target.value)} placeholder="Search Article ..." aria-label="Search articles" className="h-full w-[215px] max-w-full font-body text-[13px] text-dark placeholder:text-subtle focus:outline-none" />
+            <input type="search" value={detailQuery} onChange={(event) => setDetailQuery(event.target.value)} placeholder="Search Article ..." aria-label="Search articles" className="h-full min-w-0 w-full font-body text-[13px] text-dark placeholder:text-subtle focus:outline-none" />
             <button type="submit" aria-label="Submit article search" className="cursor-pointer text-dark hover:text-primary"><Search size={17}/></button>
           </form>
         )}

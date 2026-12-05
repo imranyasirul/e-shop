@@ -11,7 +11,7 @@ function SocialButton({ label, children, onClick }) {
       type="button"
       aria-label={`Continue with ${label}`}
       onClick={onClick}
-      className="flex h-[54px] w-[122px] items-center justify-center rounded-[8px] border border-transparent bg-white text-dark transition hover:border-primary font-body">
+      className="flex h-[54px] w-full items-center justify-center rounded-[8px] border border-transparent bg-white text-dark transition hover:border-primary font-body">
       {children}
     </button>
   )
@@ -92,7 +92,7 @@ export default function RegisterPage() {
       <div className="mx-auto flex max-w-[1320px] flex-col items-center px-4">
         <h1 className="mb-10 text-center text-[38px] font-bold text-dark font-heading">Register</h1>
 
-        <form onSubmit={handleSubmit} className="flex w-full max-w-[480px] flex-col surface-card p-10">
+        <form onSubmit={handleSubmit} className="flex w-full max-w-[480px] flex-col surface-card p-6 sm:p-10">
           <Input id="register-email" label="Email Address" required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="amelia.watson@eshop.com" className="mb-6" inputClassName="font-normal" />
 
           <div className="mb-6 font-body">
@@ -195,7 +195,7 @@ export default function RegisterPage() {
             <span className="h-px w-[175px] bg-line-strong"/>
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="grid w-full grid-cols-3 gap-3">
             <SocialButton label="Google" onClick={() => handleSocialClick('Google')}>
               <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
                 <path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.8 3-4.3 3-7.3Z" className="text-brand-blue"/>
@@ -211,7 +211,7 @@ export default function RegisterPage() {
               size={20}
               color="dark"
               className="contents"
-              itemClassName="h-[54px] w-[122px] rounded-[8px] border border-transparent bg-white transition hover:border-primary"/>
+              itemClassName="h-[54px] w-full rounded-[8px] border border-transparent bg-white transition hover:border-primary"/>
           </div>
           {socialMessage && <p role="status" className="mt-4 text-center text-[11px] text-muted font-body">{socialMessage}</p>}
         </form>
