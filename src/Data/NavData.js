@@ -13,7 +13,6 @@ export const mainNavigationLinks = [
   { label: 'Products', to: '/products', dropdown: true },
   { label: 'Blog', to: '/blog' },
   { label: 'Contact', to: '/contact' },
-  { label: 'Home v2', to: '/home-v2' },
 ]
 
 export const promoNavigationLinks = [

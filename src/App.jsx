@@ -11,14 +11,12 @@ import RegisterIndex from './pages/registration/RegisterIndex.jsx'
 import BlogIndex from './pages/blog/BlogIndex.jsx'
 import BlogDetailIndex from './pages/blogDetail/BlogDetailIndex.jsx'
 import ContactIndex from './pages/contact/ContactIndex.jsx'
-import HomePageV2 from './pages/HomePageV2.jsx'
 
 function App() {
   return (
     <Routes>
       <Route element={<RootLayout/>}>
         <Route index element={<HomeIndex/>} />
-        <Route path="home-v2" element={<HomePageV2/>} />
         <Route path="products" element={<ShopIndex/>} />
         <Route path="product/:id" element={<ProductDetailIndex/>} />
         <Route path="cart" element={<CartIndex/>} />
