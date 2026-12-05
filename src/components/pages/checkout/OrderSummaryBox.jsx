@@ -2,7 +2,7 @@ import { formatPrice } from '../../../utils/formatters.js'
 
 export default function OrderSummaryBox({ cart, cartTotal, shippingFee, onPlaceOrder }) {
   return (
-    <aside className="w-[460px] shrink-0 surface-card p-8">
+    <aside className="w-full shrink-0 surface-card p-6 sm:p-8 min-[1280px]:w-[460px]">
       <h2 className="mb-6 font-heading text-[18px] font-bold text-dark">Order Summary</h2>
       <div className="flex flex-col divide-y divide-line">
         {cart.map((item) => {
@@ -10,9 +10,9 @@ export default function OrderSummaryBox({ cart, cartTotal, shippingFee, onPlaceO
           const title = item.title ?? item.name
           return (
             <div key={`${item.id}-${item.variant ?? item.selectedVariant ?? ''}`} className="flex items-start justify-between py-5 font-body text-[13px]">
-              <span className="w-[225px] leading-[1.5] text-body-muted">{title}</span>
-              <span className="w-[45px] text-center font-bold text-dark">{quantity}</span>
-              <span className="w-[110px] text-right font-bold text-dark">{formatPrice(item.price * quantity)}</span>
+              <span className="min-w-0 w-[calc(100%-122px)] leading-[1.5] text-body-muted min-[1280px]:w-[225px]">{title}</span>
+              <span className="w-8 shrink-0 text-center font-bold text-dark min-[1280px]:w-[45px]">{quantity}</span>
+              <span className="w-[90px] shrink-0 text-right font-bold text-dark min-[1280px]:w-[110px]">{formatPrice(item.price * quantity)}</span>
             </div>
           )
         })}

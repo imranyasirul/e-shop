@@ -2,7 +2,7 @@ import Badge from '../../common/Badge.jsx'
 
 export default function CheckoutStepper({ activeStep, onStepChange }) {
   return (
-    <div className="mb-14 flex justify-center gap-12">
+    <div className="mb-14 flex flex-wrap items-center justify-center gap-4 sm:gap-12">
       {['Information', 'Shipping', 'Payment'].map((step, index) => {
         const stepNumber = index + 1
         const active = activeStep === stepNumber

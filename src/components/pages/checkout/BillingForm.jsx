@@ -22,7 +22,7 @@ function formControlClass(hasError = false) {
 function OptionCard({ selected, onChange, value, title, description, price, icon: Icon }) {
   return (
     <label className={`flex w-full cursor-pointer items-center justify-between rounded-[10px] border bg-white p-5 transition-colors ${selected ? 'border-primary' : 'border-line-strong hover:border-subtle'}`}>
-      <span className="flex items-center gap-4">
+      <span className="flex min-w-0 items-center gap-4">
         <input type="radio" name={title} value={value} checked={selected} onChange={onChange} className="accent-primary"/>
         {Icon && <Icon size={22} className="text-dark"/>}
         <span className="flex flex-col gap-1">
@@ -37,49 +37,49 @@ function OptionCard({ selected, onChange, value, title, description, price, icon
 
 export default function BillingForm({ activeStep, billing, errors, updateBilling, shippingMethod, setShippingMethod, paymentMethod, setPaymentMethod }) {
   return (
-    <div className="w-[740px]">
+    <div className="w-full min-w-0 min-[1280px]:w-[740px]">
       {activeStep === 1 && (
         <section aria-labelledby="billing-title" className="transition-opacity duration-300">
           <h2 id="billing-title" className="mb-7 font-heading text-[24px] font-bold text-dark">Billing Details</h2>
           <div className="flex flex-col gap-6">
-            <div className="flex justify-between gap-6">
-              <BillingField id="firstName" label="First Name" required error={errors.firstName} className="w-[358px]">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <BillingField id="firstName" label="First Name" required error={errors.firstName} className="w-full">
                 <input id="firstName" type="text" autoComplete="given-name" required value={billing.firstName} onChange={(event) => updateBilling('firstName', event.target.value)} placeholder="Amelia Robert" className={formControlClass(Boolean(errors.firstName))} />
               </BillingField>
-              <BillingField id="lastName" label="Last Name" required error={errors.lastName} className="w-[358px]">
+              <BillingField id="lastName" label="Last Name" required error={errors.lastName} className="w-full">
                 <input id="lastName" type="text" autoComplete="family-name" required value={billing.lastName} onChange={(event) => updateBilling('lastName', event.target.value)} placeholder="Watson" className={formControlClass(Boolean(errors.lastName))} />
               </BillingField>
             </div>
-            <div className="flex justify-between gap-6">
-              <BillingField id="phone" label="Phone Number" required error={errors.phone} className="w-[358px]">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <BillingField id="phone" label="Phone Number" required error={errors.phone} className="w-full">
                 <input id="phone" type="tel" autoComplete="tel" required value={billing.phone} onChange={(event) => updateBilling('phone', event.target.value)} placeholder="+123 456 7890" className={formControlClass(Boolean(errors.phone))} />
               </BillingField>
-              <BillingField id="email" label="Email Address" required error={errors.email} className="w-[358px]">
+              <BillingField id="email" label="Email Address" required error={errors.email} className="w-full">
                 <input id="email" type="email" autoComplete="email" required value={billing.email} onChange={(event) => updateBilling('email', event.target.value)} placeholder="amelia.watson@eshop.com" className={formControlClass(Boolean(errors.email))} />
               </BillingField>
             </div>
             <BillingField id="address" label="Address" required error={errors.address} className="w-full">
               <input id="address" type="text" autoComplete="street-address" required value={billing.address} onChange={(event) => updateBilling('address', event.target.value)} placeholder="Home Address, Auxiliary St. 12345, Anywhere State" className={formControlClass(Boolean(errors.address))} />
             </BillingField>
-            <div className="flex justify-between gap-6">
-              <BillingField id="country" label="Country" required error={errors.country} className="w-[358px]">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <BillingField id="country" label="Country" required error={errors.country} className="w-full">
                 <select id="country" value={billing.country} onChange={(event) => updateBilling('country', event.target.value)} className={`${formControlClass(Boolean(errors.country))} text-muted`}>
                   {countryOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                 </select>
               </BillingField>
-              <BillingField id="state" label="State" required error={errors.state} className="w-[358px]">
+              <BillingField id="state" label="State" required error={errors.state} className="w-full">
                 <select id="state" value={billing.state} onChange={(event) => updateBilling('state', event.target.value)} className={`${formControlClass(Boolean(errors.state))} text-muted`}>
                   {stateOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                 </select>
               </BillingField>
             </div>
-            <div className="flex justify-between gap-6">
-              <BillingField id="city" label="City" required error={errors.city} className="w-[358px]">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <BillingField id="city" label="City" required error={errors.city} className="w-full">
                 <select id="city" value={billing.city} onChange={(event) => updateBilling('city', event.target.value)} className={`${formControlClass(Boolean(errors.city))} text-muted`}>
                   {cityOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                 </select>
               </BillingField>
-              <BillingField id="zip" label="ZIP Code" className="w-[358px]">
+              <BillingField id="zip" label="ZIP Code" className="w-full">
                 <input id="zip" type="text" autoComplete="postal-code" value={billing.zip} onChange={(event) => updateBilling('zip', event.target.value)} placeholder="555555" className={formControlClass()} />
               </BillingField>
             </div>

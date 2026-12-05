@@ -89,7 +89,7 @@ export default function CheckoutIndex() {
       <h1 className="mb-8 text-center font-heading text-[38px] font-bold text-dark">Checkout</h1>
       <CheckoutStepper activeStep={activeStep} onStepChange={setActiveStep}/>
 
-      <Container className="flex items-start justify-between gap-12">
+      <Container className="flex flex-col items-start justify-between gap-8 min-[1280px]:flex-row min-[1280px]:gap-12">
         <BillingForm
           activeStep={activeStep}
           billing={billing}
@@ -104,7 +104,7 @@ export default function CheckoutIndex() {
 
       {orderConfirmed && (
         <div role="presentation" className="fixed inset-0 z-50 flex items-center justify-center bg-dark/50 p-4">
-          <section role="dialog" aria-modal="true" aria-labelledby="order-confirmed-title" className="w-full max-w-[520px] rounded-[16px] bg-white p-10 text-center shadow-xl">
+          <section role="dialog" aria-modal="true" aria-labelledby="order-confirmed-title" className="w-full max-w-[520px] rounded-[16px] bg-white p-6 text-center shadow-xl sm:p-10">
             <CheckCircle2 size={54} className="mx-auto mb-5 text-primary"/>
             <h2 id="order-confirmed-title" className="mb-3 font-heading text-[28px] font-bold text-dark">Order Confirmed</h2>
             <p className="mb-2 font-body text-[14px] text-muted">Thanks for your purchase. Your order is confirmed.</p>
