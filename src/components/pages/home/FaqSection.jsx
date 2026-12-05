@@ -8,8 +8,8 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(3)
 
   return (
-    <SectionWrapper className="bg-surface" padding="py-16" containerClassName="flex items-center justify-between gap-12">
-        <div className="flex w-[780px] flex-col gap-4">
+    <SectionWrapper className="bg-surface" padding="py-16" containerClassName="flex flex-col items-stretch justify-between gap-10 min-[1280px]:flex-row min-[1280px]:items-center min-[1280px]:gap-12">
+        <div className="flex w-full flex-col gap-4 min-[1280px]:w-[780px]">
           {questions.map(({ question, answer }, index) => {
             const isOpen = openIndex === index
 
@@ -30,7 +30,7 @@ export default function FaqSection() {
             )
           })}
         </div>
-        <div className="relative flex w-[420px] flex-col items-start">
+        <div className="relative flex w-full flex-col items-start min-[1280px]:w-[420px]">
           <div className="mb-12 grid w-[72px] grid-cols-4 gap-3 self-end">
             {Array.from({ length: 16 }, (_, index) => (
               <span key={index} className={`h-2 w-2 rounded-full ${[1, 2].includes(index) ? 'bg-dark' : index === 5 ? 'bg-dark' : index === 6 ? 'bg-primary' : 'bg-white'}`}/>

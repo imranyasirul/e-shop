@@ -6,9 +6,9 @@ export default function HeroSection() {
   const navigate = useNavigate()
   return (
     <SectionWrapper as="main" padding="pt-6 pb-8" className="bg-white">
-        <PlaceholderBox as="section" ariaHidden={false} className="flex h-[540px] items-center rounded-[16px] px-20">
+        <PlaceholderBox as="section" ariaHidden={false} className="flex min-h-[360px] items-center rounded-[16px] px-6 py-12 sm:px-12 md:min-h-[460px] lg:h-[540px] lg:px-20">
           <div className="flex max-w-[520px] flex-col items-start">
-            <h1 className="max-w-[460px] text-[48px] leading-[1.15] font-bold font-heading text-dark">
+            <h1 className="max-w-[460px] text-[28px] leading-[1.15] font-bold font-heading text-dark sm:text-[38px] lg:text-[48px]">
               Your One-Stop Electronic Market
             </h1>
             <p className="mt-4 mb-8 max-w-[420px] text-[16px] leading-[1.6] text-body-muted">

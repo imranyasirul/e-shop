@@ -4,8 +4,8 @@ import SectionWrapper from '../../common/SectionWrapper.jsx'
 export default function PromoBanners() {
   const navigate = useNavigate()
   return (
-    <SectionWrapper className="bg-white" padding="pt-4 pb-14" containerClassName="flex w-full items-stretch justify-between gap-6">
-        <article className="flex min-h-[340px] w-[755px] flex-col items-start justify-center surface-card px-14 py-12">
+    <SectionWrapper className="bg-white" padding="pt-4 pb-14" containerClassName="grid w-full grid-cols-1 items-stretch gap-6 xl:grid-cols-2">
+        <article className="flex min-h-[300px] w-full flex-col items-start justify-center surface-card p-7 sm:min-h-[340px] sm:p-10 xl:py-12 min-[1320px]:w-[755px] min-[1320px]:px-14">
           <h2 className="max-w-[260px] text-[32px] leading-[1.2] font-bold text-dark font-heading">
             Free Shipping Everywhere!
           </h2>
@@ -17,7 +17,7 @@ export default function PromoBanners() {
           </button>
         </article>
 
-        <article className="flex min-h-[340px] w-[505px] flex-col items-start justify-center surface-card px-14 py-12">
+        <article className="flex min-h-[300px] w-full flex-col items-start justify-center surface-card p-7 sm:min-h-[340px] sm:p-10 xl:py-12 min-[1320px]:w-[505px] min-[1320px]:px-14">
           <h2 className="max-w-[240px] text-[32px] leading-[1.2] font-bold text-dark font-heading">
             Black Friday Clearance
           </h2>

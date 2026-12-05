@@ -57,14 +57,14 @@ export default function SpringSaleSection() {
   ]
 
   return (
-    <SectionWrapper className="w-full bg-surface" padding="py-16" containerClassName="flex items-center justify-between gap-8">
-        <div className="relative flex w-[390px] flex-col items-start">
-          <h2 className="mb-6 text-[38px] font-bold text-dark font-heading">Spring Sale</h2>
-          <div className="mb-9 flex items-start gap-4">
+    <SectionWrapper className="w-full bg-surface" padding="py-16" containerClassName="flex flex-col items-start justify-between gap-8 min-[1300px]:flex-row min-[1300px]:items-center">
+        <div className="relative flex w-full flex-col items-start min-[1300px]:w-[390px]">
+          <h2 className="mb-6 text-[32px] font-bold text-dark font-heading sm:text-[38px]">Spring Sale</h2>
+          <div className="mb-9 flex flex-wrap items-start gap-3 sm:gap-4">
             {units.map(([label, value], index) => (
-              <div key={label} className="flex items-start gap-4">
+              <div key={label} className="flex items-start gap-3 sm:gap-4">
                 <div className="flex flex-col items-center">
-                  <span className="text-[28px] font-bold text-primary font-heading">{String(value).padStart(2, '0')}</span>
+                  <span className="w-16 text-center text-[24px] font-bold text-primary font-heading sm:w-20 sm:text-[28px]">{String(value).padStart(2, '0')}</span>
                   <span className="mt-1 text-[12px] text-body-muted font-body">{label}</span>
                 </div>
                 {index < units.length - 1 && <span className="mt-0.5 text-[24px] font-bold text-primary font-heading">:</span>}
@@ -77,9 +77,9 @@ export default function SpringSaleSection() {
           </div>
         </div>
 
-        <div className="relative flex w-[840px] items-center gap-6">
+        <div className="relative grid w-full grid-cols-1 items-stretch gap-6 sm:grid-cols-2 min-[1300px]:w-[840px]">
           {visibleDeals.map((deal, index) => (
-            <article key={`${deal.category}-${index}`} className={`card-hover-frame group w-[405px] rounded-[16px] p-6 shadow-sm ${deal.cardBackground}`}>
+            <article key={`${deal.category}-${index}`} className={`card-hover-frame group w-full rounded-[16px] p-6 shadow-sm ${deal.cardBackground} min-[1300px]:w-[405px]`}>
               <PlaceholderBox ariaHidden={false} className="relative mb-5 h-[270px] w-full rounded-[12px]">
                 <Badge shape="circle" className="absolute right-4 top-4 h-14 w-14 font-body text-[14px] font-bold">{calculateDiscountPercent(deal.price, deal.oldPrice)}%</Badge>
               </PlaceholderBox>
@@ -93,7 +93,7 @@ export default function SpringSaleSection() {
               </div>
             </article>
           ))}
-          <button type="button" onClick={cycleDeals} aria-label="Next spring sale deals" className="absolute -right-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-dark bg-white text-dark transition hover:border-primary hover:bg-primary hover:text-white">
+          <button type="button" onClick={cycleDeals} aria-label="Next spring sale deals" className="absolute right-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-dark bg-white text-dark transition hover:border-primary hover:bg-primary hover:text-white min-[1340px]:-right-5">
             <ChevronRight size={20}/>
           </button>
         </div>

@@ -26,9 +26,9 @@ const values = [
 
 export default function ValuesSection() {
   return (
-    <SectionWrapper className="bg-white" padding="py-10" containerClassName="flex w-full items-center justify-between gap-6">
+    <SectionWrapper className="bg-white" padding="py-10" containerClassName="grid w-full grid-cols-1 items-center gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {values.map(({ icon: Icon, title, subtitle }) => (
-          <div key={title} className="flex w-[300px] items-center gap-4">
+          <div key={title} className="flex w-full items-center gap-4">
             <Icon size={36}  strokeWidth={1.7} className="text-dark"/>
             <div className="flex flex-col">
               <h3 className="text-[14px] font-bold text-dark">{title}</h3>

@@ -24,7 +24,7 @@ export default function NewProducts() {
 
   return (
     <SectionWrapper className="bg-white" padding="py-14">
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <h2 className="text-[28px] font-bold font-heading text-dark">New Products</h2>
           <div className="relative flex items-center gap-3">
             <span className="text-[13px] text-muted font-body">Sort by</span>
@@ -41,10 +41,10 @@ export default function NewProducts() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-stretch justify-between gap-5">
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {displayed.map((product) => {
             return (
-              <ProductCard key={product.id} product={product} className="w-[235px]" imageHeight="h-[200px]"/>
+              <ProductCard key={product.id} product={product} className="w-full" imageHeight="h-[200px]"/>
             )
           })}
         </div>
