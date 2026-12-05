@@ -17,6 +17,7 @@ export default function ShopIndex() {
   const [params] = useSearchParams()
   const { products, searchQuery, setSearchQuery } = useShop()
   const [openSections, setOpenSections] = useState({ categories: true, brands: true, price: true })
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [selectedCategories, setSelectedCategories] = useState(['Mobile & Accessories'])
   const [categoriesTouched, setCategoriesTouched] = useState(false)
   const [selectedBrands, setSelectedBrands] = useState(['Lenovo'])
@@ -118,8 +119,13 @@ export default function ShopIndex() {
 
   return (
     <main className="bg-white pt-16 pb-20">
-      <div className="mx-auto flex max-w-[1320px] items-start justify-between gap-8 px-4">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-1 items-start gap-8 px-4 min-[1025px]:grid-cols-[280px_minmax(0,1fr)]">
+        <button type="button" aria-expanded={filtersOpen} aria-controls="shop-filters" onClick={() => setFiltersOpen((open) => !open)} className="flex w-full items-center justify-between rounded-[8px] border border-line-strong px-4 py-3 font-body text-[14px] font-semibold text-dark min-[1025px]:hidden">
+          Filter Products
+          <span aria-hidden="true">{filtersOpen ? '−' : '+'}</span>
+        </button>
         <ShopSidebar
+          mobileOpen={filtersOpen}
           openSections={openSections}
           toggleSection={toggleSection}
           selectedCategories={selectedCategories}

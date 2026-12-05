@@ -26,6 +26,7 @@ function FilterHeading({ title, open, onClick }) {
 }
 
 export default function ShopSidebar({
+  mobileOpen,
   openSections,
   toggleSection,
   selectedCategories,
@@ -45,7 +46,7 @@ export default function ShopSidebar({
   resetFilters,
 }) {
   return (
-    <aside className="w-[280px] shrink-0 rounded-[16px] bg-off-white p-8">
+    <aside id="shop-filters" className={`${mobileOpen ? 'block' : 'hidden'} w-full shrink-0 rounded-[16px] bg-off-white p-6 sm:p-8 min-[1025px]:block min-[1025px]:w-[280px]`}>
       <section className="mb-7 border-b border-line pb-7">
         <FilterHeading title="Categories" open={openSections.categories} onClick={() => toggleSection('categories')} />
         {openSections.categories && (

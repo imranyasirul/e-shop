@@ -60,13 +60,13 @@ function ProductDetailContent({ id }) {
         { label: productTitle },
       ]}/>
 
-      <section className="mx-auto flex w-full max-w-[1320px] items-start justify-between gap-12 px-4">
+      <section className="mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-8 px-4 min-[1300px]:flex-row min-[1300px]:gap-12">
         <ProductGallery product={product} productTitle={productTitle}/>
         <ProductInfo product={product} productTitle={productTitle} selectedVariant={selectedVariant} setSelectedVariant={setSelectedVariant}/>
       </section>
 
-      <section className="mx-auto flex w-full max-w-[1320px] items-center justify-between border-b border-line px-4 py-8">
-        <div className="flex items-center gap-10">
+      <section className="mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-6 border-b border-line px-4 py-8 xl:flex-row xl:items-center">
+        <div className="flex w-full flex-wrap items-center gap-6 xl:gap-10">
           <div className="flex items-center gap-3">
             <Truck size={30}  strokeWidth={1.5} className="text-dark"/>
             <div>
@@ -90,7 +90,7 @@ function ProductDetailContent({ id }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-5">
+        <div className="flex w-full flex-wrap items-center gap-4 xl:w-auto xl:gap-5">
           <QuantityStepper
             value={quantity}
             label="product"

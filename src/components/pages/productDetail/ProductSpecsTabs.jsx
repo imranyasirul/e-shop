@@ -30,18 +30,18 @@ export default function ProductSpecsTabs({ product, specificationColumns, descri
 
   return (
     <section className="mx-auto w-full max-w-[1320px] border-b border-line px-4 pt-12 pb-16">
-      <div className="mb-9 flex items-center gap-12">
+      <div className="mb-9 flex items-center gap-6 overflow-x-auto sm:gap-12">
         {['Description', 'Specification', 'Return', 'Reviews'].map((tab) => (
-          <button key={tab} type="button" onClick={() => setActiveTab(tab)} aria-pressed={activeTab === tab} className={`cursor-pointer border-b-2 pb-2.5 font-heading text-[18px] font-bold ${activeTab === tab ? 'border-primary text-dark' : 'border-transparent text-subtle hover:text-dark'}`}>
+          <button key={tab} type="button" onClick={() => setActiveTab(tab)} aria-pressed={activeTab === tab} className={`shrink-0 cursor-pointer border-b-2 pb-2.5 font-heading text-[16px] font-bold sm:text-[18px] ${activeTab === tab ? 'border-primary text-dark' : 'border-transparent text-subtle hover:text-dark'}`}>
             {tab}
           </button>
         ))}
       </div>
 
       {activeTab === 'Specification' && (
-        <div className="flex items-start justify-between gap-12 font-body text-[13px]">
+        <div className="grid grid-cols-1 gap-6 font-body text-[13px] lg:grid-cols-2 lg:gap-12">
           {specificationColumns.map((column, columnIndex) => (
-            <div key={columnIndex} className="flex w-[600px] flex-col gap-6">
+            <div key={columnIndex} className="flex w-full flex-col gap-6">
               {column.map(([label, value]) => <SpecificationRow key={label} label={label} value={value}/>)}
             </div>
           ))}
@@ -63,8 +63,8 @@ export default function ProductSpecsTabs({ product, specificationColumns, descri
       )}
 
       {activeTab === 'Reviews' && (
-        <div className="flex items-start gap-12">
-          <div className="w-[430px]">
+        <div className="flex flex-col items-start gap-8 xl:flex-row xl:gap-12">
+          <div className="w-full xl:w-[430px]">
             <div className="mb-5 flex items-center gap-3">
               <span className="font-heading text-[34px] font-bold text-dark">{product.rating ?? 5}.0</span>
               <div>
@@ -82,7 +82,7 @@ export default function ProductSpecsTabs({ product, specificationColumns, descri
               </article>
             ))}
           </div>
-          <form onSubmit={submitReview} className="flex w-[600px] flex-col gap-3 font-body">
+          <form onSubmit={submitReview} className="flex w-full flex-col gap-3 font-body xl:w-[600px]">
             <h2 className="font-heading text-[18px] font-bold text-dark">Write a review</h2>
             <StarRating rating={reviewRating} size={18} interactive onRatingChange={setReviewRating} className="gap-2"/>
             <input value={reviewName} onChange={(event) => setReviewName(event.target.value)} required placeholder="Your name" className="input-field h-11" />

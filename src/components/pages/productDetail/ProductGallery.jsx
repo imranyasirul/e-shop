@@ -8,8 +8,8 @@ export default function ProductGallery({ product, productTitle }) {
 
   return (
     <>
-      <div className="w-[660px] shrink-0">
-        <PlaceholderBox ariaHidden={false} className="relative mb-5 flex h-[460px] w-full items-center justify-center overflow-hidden rounded-[16px]">
+      <div className="w-full min-w-0 min-[1300px]:w-[660px] min-[1300px]:shrink-0">
+        <PlaceholderBox ariaHidden={false} className="relative mb-5 flex h-[300px] w-full items-center justify-center overflow-hidden rounded-[16px] sm:h-[400px] min-[1300px]:h-[460px]">
           {product.image && <img src={product.image} alt={productTitle} className="h-full w-full object-contain"/>}
           <button type="button" onClick={() => setLightboxOpen(true)} aria-label="Expand product image" className="absolute top-5 right-5 text-dark transition-colors hover:text-primary">
             <Maximize2 size={20}/>

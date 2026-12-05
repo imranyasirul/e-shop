@@ -38,16 +38,16 @@ export default function ShopGrid({
   setCurrentPage,
 }) {
   return (
-    <section className="w-[975px] shrink-0">
+    <section className="w-full min-w-0">
       <h1 className="mb-3 font-heading text-[32px] font-bold text-dark">Products</h1>
-      <div className="mb-8 flex items-center justify-between pb-2">
+      <div className="mb-8 flex flex-wrap items-start justify-between gap-4 pb-2">
         <p className="font-body text-[13px] text-muted">Showing {resultStart} - {resultEnd} of {totalResults} results.</p>
-        <div className="flex items-center gap-4 text-[13px]">
+        <div className="flex flex-wrap items-center gap-3 text-[13px] sm:gap-4">
           <span className="font-body text-muted">Sort by</span>
           <SortDropdown label={sortBy} options={popularityOptions} open={openDropdown === 'popularity'} onToggle={() => setOpenDropdown((current) => current === 'popularity' ? '' : 'popularity')} onSelect={(value) => setSort(value, 'popularity')} />
-          <span className="h-4 w-[1px] bg-line"/>
+          <span className="hidden h-4 w-[1px] bg-line sm:block"/>
           <SortDropdown label={priceSort} options={sortOptions} open={openDropdown === 'price'} onToggle={() => setOpenDropdown((current) => current === 'price' ? '' : 'price')} onSelect={(value) => setSort(value, 'price')} />
-          <span className="h-4 w-[1px] bg-line"/>
+          <span className="hidden h-4 w-[1px] bg-line sm:block"/>
           <div className="flex items-center gap-2.5">
             <button type="button" onClick={() => setIsListView(false)} aria-label="Grid view" aria-pressed={!isListView} className={isListView ? 'text-subtle' : 'text-primary'}><LayoutGrid size={18}/></button>
             <button type="button" onClick={() => setIsListView(true)} aria-label="List view" aria-pressed={isListView} className={isListView ? 'text-primary' : 'text-subtle'}><List size={18}/></button>
@@ -57,7 +57,7 @@ export default function ShopGrid({
       {products.length === 0 ? (
         <div className="rounded-[12px] bg-off-white p-10 text-center font-body text-[14px] text-muted">No products match your filters.</div>
       ) : (
-        <div className={isListView ? 'flex flex-col gap-5' : 'grid grid-cols-4 gap-5'}>
+        <div className={isListView ? 'flex min-w-0 flex-col gap-5' : 'grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4'}>
           {products.map((product) => <ProductCard key={product.id} product={product} imageHeight="h-[195px]" horizontal={isListView}/>)}
         </div>
       )}
