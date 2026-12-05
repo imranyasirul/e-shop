@@ -9,21 +9,21 @@ export default function Topbar() {
   const { currency, setCurrency, language, setLanguage } = useShop()
   const [open, setOpen] = useState(null)
   return (
-    <header className="h-[44px] border-b border-line bg-white text-dark">
-      <div className="mx-auto flex h-full w-full max-w-[1320px] items-center justify-between px-4">
-        <div className="flex items-center">
-          <div className="flex items-center gap-2 text-xs">
+    <header className="min-h-[44px] border-b border-line bg-white py-1 text-dark md:h-[44px] md:py-0">
+      <div className="mx-auto flex min-h-full w-full max-w-[1320px] flex-wrap items-center justify-between gap-2 px-4 text-[11px] sm:text-[12px]">
+        <div className="flex items-center gap-2 sm:gap-0">
+          <div className="hidden items-center gap-2 text-xs md:flex">
             <MapPin size={14}  strokeWidth={1.8} className="text-dark"/>
             <span>{CONTACT_INFO.address}</span>
           </div>
-          <div className="mx-5 h-4 w-[1px] bg-line"/>
-          <div className="flex items-center gap-2 text-xs">
+          <div className="mx-2 hidden h-4 w-[1px] bg-line md:block sm:mx-5"/>
+          <div className="flex items-center gap-2 text-[11px] sm:text-xs">
             <Phone size={14}  strokeWidth={1.8} className="text-dark"/>
             <span>{CONTACT_INFO.phone}</span>
           </div>
         </div>
 
-        <div className="flex items-center text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-x-1 text-[11px] sm:text-xs">
           <div className="relative">
             <button type="button" onClick={() => setOpen(open === 'currency' ? null : 'currency')} className="flex h-[44px] w-[54px] items-center justify-between">
               {currency}<ChevronDown size={13} strokeWidth={1.8}/>
@@ -36,7 +36,7 @@ export default function Topbar() {
               </div>
             )}
           </div>
-          <div className="mx-4 h-4 w-[1px] bg-line"/>
+          <div className="mx-2 h-4 w-[1px] bg-line sm:mx-4"/>
           <div className="relative">
           <button type="button" onClick={() => setOpen(open === 'language' ? null : 'language')} className="flex h-[44px] w-[106px] items-center justify-between">
             <svg viewBox="0 0 60 30" className="h-[12px] w-[18px] border border-neutral-border" role="img" aria-label="United Kingdom flag">
@@ -57,11 +57,11 @@ export default function Topbar() {
               </div>
             )}
           </div>
-          <div className="mx-4 h-4 w-[1px] bg-line"/>
+          <div className="mx-2 hidden h-4 w-[1px] bg-line sm:block sm:mx-4"/>
           <SocialLinks
             size={14}
             color="dark"
-            className="flex w-[94px] items-center justify-between"
+            className="hidden w-[94px] items-center justify-between sm:flex"
             itemClassName="h-[44px] w-[24px]"/>
         </div>
       </div>
